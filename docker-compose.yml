@@ -1,0 +1,20 @@
+
+services:
+  postgres:
+    image: postgres:16
+    container_name: bank-etl-postgres
+    restart: unless-stopped
+
+    environment:
+      POSTGRES_DB: banking
+      POSTGRES_USER: bank_admin
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+
+    ports:
+      - "5432:5432"
+
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+volumes:
+  postgres_data:
