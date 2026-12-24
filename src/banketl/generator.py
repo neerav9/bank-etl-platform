@@ -1,6 +1,6 @@
 
 import random
-from datetime import date, timedelta
+from datetime import date, datetime, timedelta
 
 
 # ------------------------------
@@ -165,3 +165,46 @@ def generate_accounts(customers, rng):
             account_counter += 1
 
     return all_accounts
+def generate_transactions(accounts, rng):
+
+    transactions = []
+    transaction_counter = 1
+
+    transaction_types = ["CREDIT", "DEBIT"]
+    transaction_statuses = ["SUCCESS", "FAILED", "PENDING"]
+
+    current_datetime = datetime.now()
+
+    for account in accounts:
+
+        number_of_transactions = rng.randint(5, 20)
+
+        opening_datetime = datetime.fromisoformat(
+            account["opening_date"]
+        )
+
+        max_seconds = int(
+            (current_datetime - opening_datetime).total_seconds()
+        )
+
+        for _ in range(number_of_transactions):
+
+            random_seconds = rng.randint(0, max_seconds)
+
+            transaction_datetime = (
+                opening_datetime + timedelta(seconds=random_seconds)
+            )
+
+            transaction = {
+                "transaction_id": f"TXN{transaction_counter:06d}",
+                "account_id": account["account_id"],
+                "transaction_type": rng.choice(transaction_types),
+                "amount": round(rng.uniform(100, 50000), 2),
+                "transaction_timestamp": transaction_datetime.isoformat(),
+                "transaction_status": rng.choice(transaction_statuses)
+            }
+
+            transactions.append(transaction)
+            transaction_counter += 1
+
+    return transactions
