@@ -3,6 +3,10 @@ import random
 from datetime import date, timedelta
 
 
+# ------------------------------
+# Configuration
+# ------------------------------
+
 FIRST_NAMES = [
     "Aarav", "Vivaan", "Aditya", "Arjun", "Sai",
     "Rahul", "Rohan", "Karthik", "Krishna", "Varun",
@@ -41,6 +45,24 @@ CUSTOMER_SEGMENTS = ["RETAIL", "PREMIUM", "BUSINESS"]
 
 KYC_STATUSES = ["VERIFIED", "PENDING", "REJECTED"]
 
+ACCOUNT_TYPES = [
+    "SAVINGS",
+    "CURRENT",
+    "SALARY",
+    "FIXED_DEPOSIT"
+]
+
+BALANCE_RANGES = {
+    "SAVINGS": (500, 500000),
+    "CURRENT": (5000, 2000000),
+    "SALARY": (1000, 300000),
+    "FIXED_DEPOSIT": (10000, 1000000)
+}
+
+
+# ------------------------------
+# Customer generation
+# ------------------------------
 
 def calculate_age(dob):
     today = date.today()
@@ -81,3 +103,65 @@ def generate_customers(n, rng):
         customers.append(customer_details)
 
     return customers
+
+
+# ------------------------------
+# Account generation
+# ------------------------------
+
+def generate_opening_date(customer, rng):
+    today = date.today()
+
+    dob = date.fromisoformat(customer["dob"])
+
+    earliest_date = dob + timedelta(days=18 * 365)
+
+    max_days = (today - earliest_date).days
+
+    random_days = rng.randint(0, max_days)
+
+    opening_date = today - timedelta(days=random_days)
+
+    return opening_date.isoformat()
+
+
+def generate_account_type_amount_details(rng):
+    account_type = rng.choice(ACCOUNT_TYPES)
+
+    minimum, maximum = BALANCE_RANGES[account_type]
+
+    balance = round(rng.uniform(minimum, maximum), 2)
+
+    return {
+        "account_type": account_type,
+        "balance": balance
+    }
+
+
+def generate_accounts(customers, rng):
+    all_accounts = []
+
+    account_counter = 1
+
+    for customer in customers:
+
+        number_of_accounts = rng.randint(1, 3)
+
+        for i in range(number_of_accounts):
+
+            account_info = generate_account_type_amount_details(rng)
+
+            account_details = {
+                "account_id": f"ACC{account_counter:04d}",
+                "customer_id": customer["customer_id"],
+                "account_type": account_info["account_type"],
+                "balance": account_info["balance"],
+                "opening_date": generate_opening_date(customer, rng),
+                "account_status": "ACTIVE"
+            }
+
+            all_accounts.append(account_details)
+
+            account_counter += 1
+
+    return all_accounts
