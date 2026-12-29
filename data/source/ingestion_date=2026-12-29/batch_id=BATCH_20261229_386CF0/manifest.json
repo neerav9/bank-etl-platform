@@ -1,0 +1,25 @@
+{
+    "batch_id": "BATCH_20261229_386CF0",
+    "ingestion_date": "2026-12-29",
+    "status": "GENERATED",
+    "datasets": [
+        {
+            "dataset_name": "customers",
+            "file_name": "customers.csv",
+            "record_count": 100,
+            "format": "CSV"
+        },
+        {
+            "dataset_name": "accounts",
+            "file_name": "accounts.csv",
+            "record_count": 196,
+            "format": "CSV"
+        },
+        {
+            "dataset_name": "transactions",
+            "file_name": "transactions.jsonl",
+            "record_count": 2464,
+            "format": "JSONL"
+        }
+    ]
+}
